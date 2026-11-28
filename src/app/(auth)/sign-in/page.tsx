@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/app/lib/auth-client";
+import { GoogleIcon, GitHubIcon } from "@/app/components/SocialIcons";
 import { toast } from "react-toastify";
 
 export default function SignInPage() {
@@ -117,6 +118,7 @@ export default function SignInPage() {
             }
             className="flex items-center justify-center gap-2 rounded-lg border border-[#e1e8e1] bg-white px-3 py-3 text-sm font-semibold text-gray-800 transition hover:border-[#047f39] hover:bg-[#f4f8f3]"
           >
+            <GoogleIcon />
             Google দিয়ে চালিয়ে যান
           </button>
 
@@ -130,6 +132,7 @@ export default function SignInPage() {
             }
             className="flex items-center justify-center gap-2 rounded-lg border border-[#e1e8e1] bg-white px-3 py-3 text-sm font-semibold text-gray-800 transition hover:border-[#047f39] hover:bg-[#f4f8f3]"
           >
+            <GitHubIcon />
             GitHub দিয়ে চালিয়ে যান
           </button>
         </div>
