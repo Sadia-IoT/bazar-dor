@@ -51,7 +51,7 @@ export default function SignUp() {
 
     toast.success("অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!");
 
-    router.push("/");
+    router.push("/sign-in");
     router.refresh();
   }
 

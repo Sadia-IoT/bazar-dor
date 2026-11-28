@@ -15,6 +15,16 @@ const db = client.db("better-auth-project");
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
 
+  trustedOrigins: [
+    ...new Set(
+      [
+        "https://bazar-dor-hazel.vercel.app",
+        "http://localhost:3000",
+        process.env.BETTER_AUTH_URL,
+      ].filter((origin): origin is string => Boolean(origin)),
+    ),
+  ],
+
   emailAndPassword: {
     enabled: true,
   },

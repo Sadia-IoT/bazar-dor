@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/app/lib/auth-client";
@@ -12,6 +12,12 @@ export default function SignInPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("callbackURL")) {
+      toast.info("আগে সাইন ইন করুন, তারপর আপনার পেজে ফিরে যাব।");
+    }
+  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -31,7 +37,10 @@ export default function SignInPage() {
     }
     toast.success("সফলভাবে সাইন ইন হয়েছে!");
 
-    router.push("/");
+    const callback = new URLSearchParams(window.location.search).get("callbackURL");
+    router.push(
+      callback && callback.startsWith("/") && !callback.startsWith("//") ? callback : "/",
+    );
     router.refresh();
   }
 
