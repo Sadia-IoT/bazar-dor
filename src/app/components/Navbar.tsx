@@ -63,6 +63,8 @@ return (
     <div className="relative">
       <button
         type="button"
+        aria-label="প্রোফাইল মেনু"
+        aria-expanded={menuOpen}
         onClick={() => setMenuOpen(!menuOpen)}
         className="flex items-center gap-2 rounded-lg border border-[#e1e8e1] bg-white px-3 py-2 text-sm font-semibold hover:border-[#047f39]"
       >
@@ -72,7 +74,18 @@ return (
         <span className="max-w-28 truncate">
           {session.user.name || "ব্যবহারকারী"}
         </span>
-        <span aria-hidden="true">⌄</span>
+        <svg
+          className={`h-4 w-4 shrink-0 text-gray-500 transition-transform duration-200 ${menuOpen ? "rotate-180" : ""}`}
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            fillRule="evenodd"
+            d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z"
+            clipRule="evenodd"
+          />
+        </svg>
       </button>
 
 
