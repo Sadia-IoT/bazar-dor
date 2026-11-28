@@ -49,7 +49,7 @@ export default function CategoryBar() {
 
   return (
     <div className="border-t border-[#e1e8e1] bg-[#fafcfa]">
-      <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-5">
+      <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-5">
         <Link
           href="/"
           className={`shrink-0 rounded-lg px-4 py-2 text-sm font-semibold transition ${

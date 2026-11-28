@@ -7,12 +7,6 @@ import { toBanglaNumber, toBanglaUnit } from "@/app/lib/bangla";
 import { useEffect, useState } from "react";
 import { API } from "./lib/api";
 
-type Category = {
-  id: string;
-  slug: string;
-  nameBn: string;
-  icon: string;
-};
 type Product = {
   id: number;
   slug: string;
@@ -38,9 +32,9 @@ function ProductCard({ product }: { product: Product }) {
   const isDown = product.change.dir === "down";
 
   const badgeColor = isUp
-    ? "bg-red-50 text-red-700"
+    ? "bg-green-50 text-green-700"
     : isDown
-      ? "bg-green-50 text-green-700"
+      ? "bg-red-50 text-red-700"
       : "bg-gray-100 text-gray-500";
 
   const arrow = isUp ? "▲" : isDown ? "▼" : "—";
@@ -83,33 +77,9 @@ function ProductCard({ product }: { product: Product }) {
 }
 
 export default function Home() {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [products, setProducts] = useState<Product[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const [productsError, setProductsError] = useState("");
-
-  useEffect(() => {
-    fetch(API.categories)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Category load failed");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        const categoryList = Array.isArray(data) ? data : data.categories;
-
-        setCategories(categoryList || []);
-      })
-      .catch(() => {
-        setError("ক্যাটাগরি লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।");
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
 
   useEffect(() => {
     fetch(API.products)
@@ -121,7 +91,6 @@ export default function Home() {
       })
       .then((data) => {
         const productList = Array.isArray(data) ? data : data.products;
-         console.log("Fetched products:", productList); // Debugging line
         setProducts(productList || []);
       })
       .catch(() => {
@@ -131,14 +100,12 @@ export default function Home() {
         setProductsLoading(false);
       });
   }, []);
-  const today = new Date();
-
   const banglaDate = new Intl.DateTimeFormat("bn-BD", {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
-  }).format(today);
+  }).format(new Date());
 
   
   // আজ দাম বেড়েছে — Top 6
@@ -161,7 +128,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#e1e8e1] text-gray-900">
-      <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 rounded-2xl border border-[#e1e8e1] bg-white px-5 py-10 sm:mt-10 sm:px-8 sm:py-10 md:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 rounded-2xl border border-[#e1e8e1] bg-white px-5 py-10 sm:mt-10 sm:px-8 sm:py-10 md:grid-cols-2">
         {" "}
         <div>
           {" "}
@@ -201,11 +168,21 @@ export default function Home() {
       </section>
       
      
-<section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+<section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
   {productsLoading ? (
-    <p className="py-10 text-center text-gray-500">
-      পণ্য লোড হচ্ছে...
-    </p>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {Array.from({ length: 6 }).map((_, i) => (
+        <div
+          key={i}
+          className="animate-pulse rounded-2xl border border-[#e1e8e1] bg-white p-5"
+        >
+          <div className="h-24 rounded-xl bg-[#f0f3ef]" />
+          <div className="mt-4 h-4 w-2/3 rounded bg-[#f0f3ef]" />
+          <div className="mt-3 h-3 w-1/2 rounded bg-[#f0f3ef]" />
+          <div className="mt-6 h-6 w-1/3 rounded bg-[#f0f3ef]" />
+        </div>
+      ))}
+    </div>
   ) : productsError ? (
     <p className="py-10 text-center text-red-600">
       {productsError}
@@ -219,13 +196,13 @@ export default function Home() {
       {/* Section A */}
       <div className="mb-12">
         <h2 className="text-2xl font-extrabold text-gray-900">
-          <span className="text-red-600">▲</span> আজ দাম বেড়েছে
+          <span className="text-green-600">▲</span> আজ দাম বেড়েছে
         </h2>
         <p className="mb-6 mt-2 text-sm text-gray-500">
           যেসব পণ্যের দাম সবচেয়ে বেশি বেড়েছে
         </p>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {risingProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -235,13 +212,13 @@ export default function Home() {
       {/* Section B */}
       <div className="mb-12">
         <h2 className="text-2xl font-extrabold text-gray-900">
-          <span className="text-green-600">▼</span> আজ দাম কমেছে
+          <span className="text-red-600">▼</span> আজ দাম কমেছে
         </h2>
         <p className="mb-6 mt-2 text-sm text-gray-500">
           যেসব পণ্যের দাম সবচেয়ে বেশি কমেছে
         </p>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {fallingProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -257,7 +234,7 @@ export default function Home() {
           নিত্যপ্রয়োজনীয় পণ্যের আজকের দাম এক নজরে দেখুন।
         </p>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

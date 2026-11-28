@@ -67,21 +67,28 @@ export default function PriceTicker() {
             </span>
 
             <span className="font-bold text-[#047f39]">
-              ৳{toBanglaNumber(product.today)}
+              {toBanglaNumber(product.today)} টাকা
             </span>
 
             <span className="text-gray-500">/{toBanglaUnit(product.unit)}</span>
 
-            <span
-              className={
-                product.change?.dir === "up"
-                  ? "font-semibold text-red-600"
-                  : "font-semibold text-green-600"
-              }
-            >
-              {product.change?.dir === "up" ? "▲" : "▼"}
-              {toBanglaNumber(product.change?.pct ?? 0)}%
-            </span>
+            {(() => {
+              const dir = product.change?.dir;
+              const pct = Math.abs(Number(product.change?.pct ?? 0));
+              const color =
+                dir === "up"
+                  ? "font-semibold text-green-600"
+                  : dir === "down"
+                    ? "font-semibold text-red-600"
+                    : "font-semibold text-gray-500";
+              const symbol = dir === "up" ? "▲" : dir === "down" ? "▼" : "—";
+
+              return (
+                <span className={color}>
+                  {symbol} {toBanglaNumber(pct)}%
+                </span>
+              );
+            })()}
           </div>
         ))}
       </div>

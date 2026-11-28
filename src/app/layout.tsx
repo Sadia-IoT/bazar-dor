@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   description: "প্রয়োজনীয় পণ্যের দাম এক নজরে।",
 };
 
+// তারিখসহ প্রতিটি পেজ প্রতি রিকোয়েস্টে fresh করে রেন্ডার করার জন্য
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html

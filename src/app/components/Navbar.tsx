@@ -6,18 +6,18 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/app/lib/auth-client";
 
-function getBanglaDate() {
-return new Date().toLocaleDateString("bn-BD", {
-weekday: "long",
-day: "numeric",
-month: "long",
-year: "numeric",
-});
+function formatBanglaDate() {
+  return new Date().toLocaleDateString("bn-BD", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 }
 
 export default function Navbar() {
-const date = getBanglaDate();
-const [menuOpen, setMenuOpen] = useState(false);
+  const date = formatBanglaDate();
+  const [menuOpen, setMenuOpen] = useState(false);
 const router = useRouter();
 const { data: session, isPending } = authClient.useSession();
 
@@ -36,7 +36,7 @@ router.refresh();
 }
 
 return (
-   <header className="border-b border-[#e1e8e1] bg-[#fafcfa]"> <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-5"> <Link href="/" className="flex items-center gap-2.5"> <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border-2 bg-yellow-300 p-1.5"> <Image
+   <header className="border-b border-[#e1e8e1] bg-[#fafcfa]"> <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-5"> <Link href="/" className="flex items-center gap-2.5"> <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border-2 bg-yellow-300 p-1.5"> <Image
            src="/logo-icon.png"
            alt="বাজার দর লোগো"
            width={28}
@@ -48,7 +48,7 @@ return (
 
       <span className="leading-tight">
         <span className="block text-lg font-extrabold sm:text-xl">
-          বাজার দর
+          🛒 বাজার দর
         </span>
         <span className="mt-1 block text-[11px] text-gray-500 sm:text-xs">
           {date}

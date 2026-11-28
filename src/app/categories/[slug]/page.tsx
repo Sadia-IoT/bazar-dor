@@ -127,7 +127,7 @@ export default function CategoryPage() {
 
   return (
     <main className="min-h-screen bg-[#fafcfa] px-4 py-8 text-gray-900 sm:px-6">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <Link
           href="/"
           className="text-sm font-semibold text-[#047f39] hover:underline"
@@ -136,9 +136,19 @@ export default function CategoryPage() {
         </Link>
 
         {loading && (
-          <p className="py-16 text-center text-gray-500">
-            ক্যাটাগরি লোড হচ্ছে...
-          </p>
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div
+                key={i}
+                className="animate-pulse rounded-2xl border border-[#e1e8e1] bg-white p-5"
+              >
+                <div className="h-20 rounded-xl bg-[#f0f3ef]" />
+                <div className="mt-4 h-4 w-2/3 rounded bg-[#f0f3ef]" />
+                <div className="mt-3 h-3 w-1/2 rounded bg-[#f0f3ef]" />
+                <div className="mt-6 h-6 w-1/3 rounded bg-[#f0f3ef]" />
+              </div>
+            ))}
+          </div>
         )}
 
         {!loading && error && (
@@ -192,55 +202,57 @@ className="min-w-[200px] cursor-pointer rounded-lg border border-[#e1e8e1] bg-wh
               </p>
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {sortedProducts.map((product) => (
-                  <article
-                    key={product.id}
-                    className="rounded-2xl border border-[#e1e8e1] bg-white p-5 transition hover:-translate-y-1 hover:shadow-md"
-                  >
-                    <span className="text-3xl">
-                      {product.categoryIcon || category.icon}
-                    </span>
+                {sortedProducts.map((product) => {
+                  const isUp = product.change?.dir === "up";
+                  const isDown = product.change?.dir === "down";
+                  const badgeColor = isUp
+                    ? "bg-green-50 text-green-700"
+                    : isDown
+                      ? "bg-red-50 text-red-700"
+                      : "bg-gray-100 text-gray-500";
+                  const arrow = isUp ? "▲" : isDown ? "▼" : "—";
 
-                    <h2 className="mt-3 text-lg font-bold">{product.nameBn}</h2>
-
-                    <p className="mt-3 text-2xl font-extrabold text-[#047f39]">
-                      ৳{toBanglaNumber(product.today)}
-                      <span className="ml-1 text-sm font-medium text-gray-500">
-                        / {toBanglaUnit(product.unit)}
-                      </span>
-                    </p>
-
-                    <p className="mt-2 text-sm text-gray-500">
-                      গতকালের দাম: ৳{toBanglaNumber(product.yesterday)}
-                    </p>
-
-                    {product.change && (
-                      <p
-                        className={`mt-2 text-sm font-semibold ${
-                          product.change.dir === "up"
-                            ? "text-red-600"
-                            : product.change.dir === "down"
-                              ? "text-green-700"
-                              : "text-gray-500"
-                        }`}
-                      >
-                        {product.change.dir === "up"
-                          ? "↑"
-                          : product.change.dir === "down"
-                            ? "↓"
-                            : "→"}{" "}
-                        {toBanglaNumber(product.change.pct)}%
-                      </p>
-                    )}
-
+                  return (
                     <Link
+                      key={product.id}
                       href={`/product/${product.slug || product.id}`}
-                      className="mt-4 block rounded-lg bg-[#047f39] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#03652e]"
+                      className="group rounded-2xl border border-[#e1e8e1] bg-white p-5 transition hover:-translate-y-1 hover:shadow-md"
                     >
-                      বিস্তারিত দেখুন →
+                      <span className="text-3xl transition group-hover:scale-110">
+                        {product.categoryIcon || category.icon}
+                      </span>
+
+                      <h2 className="mt-3 truncate text-lg font-bold text-gray-900 group-hover:text-[#047f39]">
+                        {product.nameBn}
+                      </h2>
+
+                      <p className="mt-1 text-sm text-gray-500">
+                        প্রতি {toBanglaUnit(product.unit)}
+                      </p>
+
+                      <div className="my-4 border-t border-dashed border-[#e1e8e1]" />
+
+                      <p className="text-xs text-gray-500">আজকের দাম</p>
+
+                      <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-xl font-extrabold text-[#047f39]">
+                          {toBanglaNumber(product.today)}{" "}
+                          <span className="text-sm font-semibold">টাকা</span>
+                        </p>
+
+                        <span
+                          className={`rounded-lg px-2 py-1.5 text-xs font-bold ${badgeColor}`}
+                        >
+                          {arrow}{" "}
+                          {toBanglaNumber(
+                            Math.abs(Number(product.change?.pct ?? 0)).toFixed(1),
+                          )}
+                          %
+                        </span>
+                      </div>
                     </Link>
-                  </article>
-                ))}
+                  );
+                })}
               </div>
             )}
           </>
