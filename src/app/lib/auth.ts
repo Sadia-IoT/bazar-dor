@@ -19,8 +19,12 @@ export const auth = betterAuth({
     ...new Set(
       [
         "https://bazar-dor-hazel.vercel.app",
+        "https://bazar-dor-mee-ca9c.vercel.app",
         "http://localhost:3000",
         process.env.BETTER_AUTH_URL,
+        process.env.VERCEL_URL
+          ? `https://${process.env.VERCEL_URL}`
+          : undefined,
       ].filter((origin): origin is string => Boolean(origin)),
     ),
   ],
